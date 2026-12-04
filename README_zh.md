@@ -26,6 +26,4 @@
 - [根协作约定](AGENTS.md)、[业务模块约定](backend/prism_ext/AGENTS.md)。
 - [框架后端中文说明](backend/README_zh.md)、[框架架构](docs/ARCHITECTURE.md)。
 
-2026-11-10 已发布后端 df0637a、前端 2a80ceb 到测试服并切换新库；具体版本、镜像、备份及验收见 [发布记录](docs/RELEASE_20261110.md)，后续状态以容器 revision 和服务器 release.txt 为准。
-
-本文件原有上千行上游产品宣传、通用安装和多语言导航已收敛，不再与财经产品入口混用。框架功能深度文档仍在仓库内保留；上游介绍与贡献入口见 [deer-flow 官方仓库](https://github.com/bytedance/deer-flow)。
+框架功能深度文档仍在仓库内保留；上游介绍与贡献入口见 [deer-flow 官方仓库](https://github.com/bytedance/deer-flow)。历史发布与验收记录保留在 [docs](docs/README.md) 与 [deploy](deploy/OPERATIONS.md) 中，不与产品入口混用。

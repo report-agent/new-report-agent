@@ -6,7 +6,7 @@
 
 ```mermaid
 flowchart TD
-    Portal[内部平台平台：手机号授权与积分] --> Web[news-report-agent-web：Vue H5]
+    Portal[内部平台：手机号授权与积分] --> Web[news-report-agent-web：Vue H5]
     Web --> Proxy[Nginx：公网子路径与 SSE 代理]
     Proxy --> Product[prism_ext.server：产品装配入口]
     Product --> Gateway[app.gateway：鉴权与运行接口]
@@ -53,7 +53,7 @@ flowchart TD
 | 权威来源 | 保存内容 | 边界 |
 | --- | --- | --- |
 | MySQL `fin_daily_agent` | 账户、平台资料、令牌密文、偏好、资讯、日报、计费流水、订单、订阅、分享和展示历史 | 不保存一套本地积分余额；配置或连接失败不回退 SQLite |
-| 内部平台平台 | 用户授权及积分余额、实际扣减 | 本站流水仅供幂等与核对，不替代平台账本 |
+| 内部平台 | 用户授权及积分余额、实际扣减 | 本站流水仅供幂等与核对，不替代平台账本 |
 | 原生 SQLite | AI 线程、运行、检查点、运行侧 PAT/登录限流等 | `config.yaml database.backend` 仍为框架支持的配置，不能填 mysql |
 | 文件 + SQLite FTS5 | 用户长期记忆事实及派生检索索引 | FTS5 可重建，事实文件不是模型检查点 |
 | 文件 / OBS | 分享 HTML、PNG、结果清单及上传对象 | 迁数据库不自动搬迁产物；公开 URL 与历史文件也要保持可达 |
