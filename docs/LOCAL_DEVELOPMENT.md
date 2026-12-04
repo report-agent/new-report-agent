@@ -27,10 +27,10 @@ DAILY_REPORT_SCHEDULER_ENABLED=false
 
 ## 启动后端
 
-Windows PowerShell：
+Windows PowerShell（在本仓库根目录执行）：
 
 ```powershell
-Set-Location C:\code\AI\agent\backend
+Set-Location backend
 $env:DAILY_REPORT_SCHEDULER_ENABLED = 'false'
 .\start-backend.cmd
 ```
@@ -52,12 +52,12 @@ DAILY_REPORT_SCHEDULER_ENABLED=false .venv/bin/python -m uvicorn prism_ext.serve
 - `HCZY_MOCK=true` 只供本机独立环境测试；它会走开户及令牌写入流程，共用测试库时不要开启。
 
 ```powershell
-Set-Location C:\code\AI\news-report-agent-web
+Set-Location <前端仓库目录>
 npm ci
 npm run dev
 ```
 
-Vite 的默认根路径是 `/`，复制的 `.env.example` 显式配置 `/daily-report/`；最终以 VITE_BASE_PATH 为准。代理转发 `/api`、`/share`，路径和来源规则见 [前端接入说明](../../news-report-agent-web/docs/INTEGRATION.md)。`VITE_*` 会进入构建产物，不能放数据库凭据或平台令牌。
+Vite 的默认根路径是 `/`，复制的 `.env.example` 显式配置 `/daily-report/`；最终以 VITE_BASE_PATH 为准。开发代理转发 `/api`、`/share`，路径和来源规则见前端仓库 README 与 `vite.config.ts`。`VITE_*` 会进入构建产物，不能放数据库凭据或平台令牌。
 
 ## 选择验证范围
 

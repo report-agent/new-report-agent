@@ -6,10 +6,10 @@
 | --- | --- | --- |
 | 第一次接手项目 | [产品 README](../README.md) | [产品架构与数据归属](FINANCIAL_DAILY_ARCHITECTURE.md) |
 | 中文简短入口 | [README_zh](../README_zh.md) | [本次 Markdown 盘点与清理](DOCUMENTATION_MAINTENANCE.md) |
-| 本地启动、调试和选择测试 | [本地开发指南](LOCAL_DEVELOPMENT.md) | [后端配置模板](../backend/.env.example)、[前端 README](../../news-report-agent-web/README.md) |
+| 本地启动、调试和选择测试 | [本地开发指南](LOCAL_DEVELOPMENT.md) | [后端配置模板](../backend/.env.example)、[前端仓库 README](https://github.com/report-agent/news-report-agent-web) |
 | 修改业务代码 | [根协作约定](../AGENTS.md) | [业务模块协作约定](../backend/prism_ext/AGENTS.md) |
 | 修改框架 Gateway / Harness | [后端协作约定](../backend/AGENTS.md) | [框架架构](ARCHITECTURE.md)、对应模块的 AGENTS.md |
-| 修改产品 H5 | [前端协作约定](../../news-report-agent-web/AGENTS.md) | [前端接入说明](../../news-report-agent-web/docs/INTEGRATION.md) |
+| 修改产品 H5 | [前端仓库及 README](https://github.com/report-agent/news-report-agent-web) | 前端 `src/services/` 数据接入层与 `src/types/` 契约类型 |
 | 理解账户、手机号和平台 ID | [产品架构的身份部分](FINANCIAL_DAILY_ARCHITECTURE.md#账户与身份) | [新库迁移记录](FIN_DAILY_AGENT_MIGRATION.md) |
 | 初始化或迁移新库 | [当前 MySQL 迁移手册](../deploy/MYSQL_MIGRATION.md) | [2026-11-10 迁移记录](FIN_DAILY_AGENT_MIGRATION.md)、[DDL](../deploy/sql/fin_daily_agent.sql) |
 | 构建、发布和回滚 | [运维手册](../deploy/OPERATIONS.md) | [Jenkins 独立发布](../deploy/jenkins/README.md)、[部署细节](../deploy/DEPLOYMENT.md) |
