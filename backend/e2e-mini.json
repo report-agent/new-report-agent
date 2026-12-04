@@ -1,0 +1,1 @@
+{"input": {"messages": [{"role": "user", "content": "你好"}]}, "config": {"recursion_limit": 50, "configurable": {"model_name": "deepseek-chat", "thinking_enabled": false, "is_plan_mode": false}}, "stream_mode": ["values", "messages-tuple"]}

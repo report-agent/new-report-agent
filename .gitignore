@@ -1,0 +1,106 @@
+# DeerFlow docker image cache
+docker/.cache/
+# oh-my-claudecode state
+.omc/
+# OS generated files
+.DS_Store
+*.local
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Python cache
+__pycache__/
+*.pyc
+*.pyo
+
+# Virtual environments
+.venv
+venv/
+
+# Benchmark outputs
+bench_results.jsonl
+bench_optimized.jsonl
+results.jsonl
+backend/scripts/benchmark/*.jsonl
+
+# Environment variables
+.env
+.env.*
+!.env.example
+!**/.env.example
+.env.fin_daily_agent
+
+# Configuration files
+config.yaml
+mcp_config.json
+extensions_config.json
+
+# IDE
+.idea/
+.vscode/
+
+# Coverage report
+coverage.xml
+coverage/
+.deer-flow/
+.claude/
+skills/custom/*
+logs/
+log/
+# nginx temp dirs and the BIND_HOST-rendered nginx config from local runs
+/temp/
+debug.log
+
+# Local git hooks (keep only on this machine, do not push)
+.githooks/
+
+# pnpm
+.pnpm-store
+sandbox_image_cache.tar
+
+# ignore the legacy `web` folder
+web/
+
+# Deployment artifacts
+backend/Dockerfile.langgraph
+config.yaml.bak
+.playwright-mcp
+/frontend/test-results/
+/frontend/playwright-report/
+.gstack/
+.worktrees
+
+# Monocle agent-observability trace output (local file exporter)
+.monocle/
+
+# 本地运行与开发产物
+node_modules/
+*.log
+backend/data/
+dev-tests/screenshots/
+outputs/
+.test_durations
+backend/.test_durations
+pytest.sqlite3
+
+# 凭证与调试临时文件
+**/df_ck.txt
+**/df_cookies.txt
+**/cookies.txt
+*.pid
+
+# Deployment artifacts (contain credentials / large images)
+deploy/bundle/
+deploy/seed/
+deploy/parts/
+deploy/*.tar.gz
+deploy/ssh_exec.py
+deploy/put_chunk.py
+deploy/upload.py
+deploy/split.py
+Dockerfile.backend.incr
+.pytest-tmp/
+deploy/mysql_update.py

@@ -1,0 +1,8 @@
+{
+  "Query": "财经日报",
+  "SearchType": "web",
+  "Count": 3,
+  "Filter": {"NeedContent": true, "NeedUrl": true, "Sites": "", "BlockHosts": "", "AuthInfoLevel": 0},
+  "QueryControl": {"QueryRewrite": true},
+  "ContentFormats": "text"
+}

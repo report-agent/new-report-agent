@@ -1,0 +1,67 @@
+# 财经日报 · 测试环境一键部署（CentOS 7 + Docker 26 实测目标）
+#
+# 首次部署：
+#   1. 确认 backend/.env（DeepSeek key / Prism token）与本文件同级 .env 已就绪
+#      （.env 至少两行：SHARE_BASE_URL 与 VITE_ADMIN_PASSWORD，见 .env.compose.example）
+#   2. docker compose up -d --build
+#   3. 首次启动后管理员初始密码在数据卷 backend/.deer-flow/admin_initial_credentials.txt，
+#      如需重置：docker compose exec backend sh -c "cd backend && uv run --no-sync python -m app.gateway.auth.reset_admin"
+#
+# 升级：git pull 后 docker compose up -d --build（数据在卷里，不受影响）
+
+services:
+  backend:
+    image: fin-daily-backend:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+      args:
+        # 内网构建加速（可选）：APT_MIRROR=mirrors.aliyun.com
+        APT_MIRROR: ${APT_MIRROR:-}
+        UV_INDEX_URL: ${UV_INDEX_URL:-https://pypi.org/simple}
+    env_file:
+      - backend/.env
+    environment:
+      # 容器默认 UTC，日报调度/分享页时间戳按北京时间，必须显式指定
+      TZ: Asia/Shanghai
+      # config.yaml 以只读卷挂载，改配置后 docker compose restart backend 生效
+      DEER_FLOW_CONFIG_PATH: /app/config.yaml
+      DEER_FLOW_SKILLS_PATH: /app/skills
+      # 分享链接对外前缀（必须填测试机可达地址，否则生成的分享链接别人打不开）
+      SHARE_BASE_URL: ${SHARE_BASE_URL:-http://localhost:8080}
+      # 登录来源只能包含协议+域名+端口；SHARE_BASE_URL 可以含路径，不能直接用作 Origin
+      GATEWAY_CORS_ORIGINS: "${GATEWAY_CORS_ORIGINS:-http://localhost:8080,http://127.0.0.1:8080,http://localhost:7100,http://127.0.0.1:7100,http://localhost:5173,http://127.0.0.1:5173}"
+      # 内部平台授权登录开关（测试环境联调开启；compose environment 优先级高于 backend/.env）
+      HC_AGENT_LOGIN_ENABLED: "true"
+    volumes:
+      - ./config.yaml:/app/config.yaml:ro
+      - ./backend/.deer-flow:/app/backend/.deer-flow
+      - ./backend/data:/app/backend/data
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8001/docs"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+
+  web:
+    image: fin-daily-web:latest
+    build:
+      context: ../news-report-agent-web
+      args:
+        VITE_ADMIN_USERNAME: ${VITE_ADMIN_USERNAME:-admin}
+        # 前端自动登录用，构建期打包进 JS（单管理员测试环境可接受）
+        VITE_ADMIN_PASSWORD: ${VITE_ADMIN_PASSWORD:?请在同目录 .env 中设置 VITE_ADMIN_PASSWORD（首次启动后见 backend/.deer-flow/admin_initial_credentials.txt）}
+        # 前端静态资源与 API 子路径，默认根路径；测试环境可设 /daily-report/
+        VITE_BASE_PATH: ${VITE_BASE_PATH:-/}
+        # api 项目（订阅/推送）JWT 登录账号：测试服 .env 已配 admin/<password-in-.env>。
+        # 不设则前端打包出空密码，确认订阅报"缺少 api 账号密码"。
+        VITE_API_USERNAME: ${VITE_API_USERNAME:-admin}
+        VITE_API_PASSWORD: ${VITE_API_PASSWORD:?请在同目录 .env 中设置 VITE_API_PASSWORD}
+    ports:
+      - "${WEB_PORT:-8080}:80"
+    depends_on:
+      backend:
+        condition: service_started
+    restart: unless-stopped

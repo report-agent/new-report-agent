@@ -1,0 +1,53 @@
+# 财经日报后端镜像（多阶段：builder 装编译工具链，runtime 只留运行必需）
+# 基于 python:3.12-slim，额外安装 chromium（分享页无头截图）与中文字体（截图渲染中文）
+
+# ── Stage 1: Builder（编译/安装 Python 依赖，产物是 .venv） ──────────────────
+FROM python:3.12-slim-bookworm AS builder
+
+ARG APT_MIRROR
+RUN if [ -n "${APT_MIRROR}" ]; then \
+      sed -i "s|deb.debian.org|${APT_MIRROR}|g" /etc/apt/sources.list.d/debian.sources 2>/dev/null || true; \
+    fi \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends build-essential git curl \
+ && rm -rf /var/lib/apt/lists/*
+
+# 内网构建可用 UV_IMAGE 指向私有 registry 里的 uv 镜像；默认 pip 安装，避免依赖 ghcr.io
+COPY --from=ghcr.io/astral-sh/uv:0.11.1 /uv /uvx /usr/local/bin/
+
+WORKDIR /app
+COPY backend ./backend
+COPY skills ./skills
+
+ARG UV_INDEX_URL
+RUN --mount=type=cache,target=/root/.cache/uv \
+    cd backend \
+ && UV_INDEX_URL=${UV_INDEX_URL:-https://pypi.org/simple} uv sync --locked
+
+# ── Stage 2: Runtime（无编译工具链，镜像更小） ────────────────────────────────
+FROM python:3.12-slim-bookworm
+
+ARG APT_MIRROR
+RUN if [ -n "${APT_MIRROR}" ]; then \
+      sed -i "s|deb.debian.org|${APT_MIRROR}|g" /etc/apt/sources.list.d/debian.sources 2>/dev/null || true; \
+    fi \
+ && apt-get update \
+ && apt-get install -y --no-install-recommends chromium fonts-noto-cjk curl tzdata \
+ && rm -rf /var/lib/apt/lists/*
+
+COPY --from=ghcr.io/astral-sh/uv:0.11.1 /uv /uvx /usr/local/bin/
+
+WORKDIR /app
+COPY --from=builder /app/backend ./backend
+COPY --from=builder /app/skills ./skills
+
+ENV LANG=C.UTF-8 \
+    LC_ALL=C.UTF-8 \
+    PYTHONIOENCODING=utf-8 \
+    TZ=Asia/Shanghai
+
+EXPOSE 8001
+
+# 与本地开发一致：prism_ext.server 包装网关；config.yaml 由 compose 挂载到 /app/config.yaml
+# exec：让 uv 成为 PID 1，docker stop 的 SIGTERM 才能传到 uvicorn
+CMD ["sh", "-c", "cd backend && PYTHONPATH=. exec uv run --no-sync uvicorn prism_ext.server:app --host 0.0.0.0 --port 8001"]

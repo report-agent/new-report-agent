@@ -1,0 +1,18 @@
+# 构建上下文排除：数据卷/虚拟环境/缓存一律不进镜像
+.git
+**/.env
+**/.env.*
+**/__pycache__
+**/*.pyc
+backend/.venv
+backend/.deer-flow
+backend/data
+backend/tests
+backend/docs
+backend/dev-tests
+backend/*.log
+backend/*.txt
+docs
+dev-tests
+frontend
+**/.DS_Store
